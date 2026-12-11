@@ -2,8 +2,8 @@ README
  · MD
 # Flashcards
  
-A flashcard study app built with React and TypeScript. Create your own deck, flip through cards, and track how well you know each one. Your deck is saved in the browser, so it is still there when you come back.
- 
+A flashcard study app built with React and TypeScript for me to practice, refactored from vanilla JS.
+
 ## Features
  
 - Flip a card between its term and definition
