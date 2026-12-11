@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* Design tokens to reuse colors */
+:root {
+  --color-bg: #F3EFE6;          /* flat warm beige page background */
+  --color-card: #FBF9F4;        /* slightly lighter card surface */
+  --color-border: #D9D0BC;      /* soft tan hairline border */
+  --color-text: #2B2A26;        /* near-black warm text */
+  --color-text-muted: #6E6759;  /* secondary/quiet text */
+  --color-accent: #4B5A48;      /* muted olive - "definition" state */
+  --color-accent-soft: #E7E2D3; /* light wash used behind the accent */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--color-text);
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 0 0 28px 0;
+  line-height: 1.5;
+}
+
+/* Flashcard styling */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 40px 28px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+/* Class is added/removed by JS depending on whether the definition is showing */
+.card.is-definition .card-label {
+  color: var(--color-accent);
+}
+
+.card-text {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.card.is-definition .card-text {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+/* Mastery bar */
+.mastery-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+}
+ 
+.mastery-segment {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+}
+ 
+.mastery-segment.filled {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+ 
+/* Know / Don't Know buttons */
+.mastery-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+ 
+.mastery-controls button {
+  flex: 1;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 16px;
+}
+
+/* Control buttons */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 12px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-accent-soft);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Circular icon-only button */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.progress {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.delete-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* Custom card form */
+.add-card {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+ 
+.add-card h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+ 
+#addCardForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+ 
+#addCardForm input {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text);
+}
+ 
+#addCardForm input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+ 
+#addCardForm button {
+  align-self: flex-start;
+}
