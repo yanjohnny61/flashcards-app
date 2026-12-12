@@ -3,7 +3,7 @@ README
 # Flashcards
  
 A flashcard study app built with React and TypeScript for me to practice, refactored from vanilla JS.
-<img width="837" height="1131" alt="image" src="https://github.com/user-attachments/assets/b604fe69-fa78-43a5-a037-54510c72d39e" />
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/b604fe69-fa78-43a5-a037-54510c72d39e" />
 
 
 ## Features
